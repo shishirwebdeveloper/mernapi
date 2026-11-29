@@ -12,4 +12,23 @@ const addProduct = async (req, res) => {
     }
 };
 
-module.exports = { addProduct };
+const updateProduct = async(req, res)=> {
+   try {
+    const id = req.param.id;
+    const product = await Product.findByIdAndUpdate(
+        id,
+        req.body,
+        { new: true }
+    );
+    res.status(200).json({
+        message: "product updated successfully",
+        product
+    })
+   }
+   catch{
+    res.status(500).json({
+        message: error.message
+    })
+   }
+} 
+module.exports = { addProduct,updateProduct };
