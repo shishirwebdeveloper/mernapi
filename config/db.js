@@ -4,6 +4,7 @@ dotenv.config();
 
 const DB_URL = process.env.DB_URL;
 
+// Establish the application's connection to the local MongoDB OLX database.
 const connectDB = async ()=>{
     try {
         await mongoose.connect(DB_URL);
