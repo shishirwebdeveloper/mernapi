@@ -4,7 +4,15 @@ const multer = require('multer');
 
 const app = express();
 
-const {getUser,signup,signin,getUserById,deleteUser,updateUser,profile,logout} = require('../controller/userController');
+const {
+    signup,
+    signin,
+    profile,
+    logout,
+    changePassword,
+    forgotPassword,
+    resetPassword
+} = require('../controller/userController');
 
 const router = express.Router();
 
@@ -19,16 +27,26 @@ const storage = multer.diskStorage({
 
 const upload = multer({storage});
 
-//router.get('/getuser',getUser);
-//router.get('/getuser/:id',getUserById);
-//router.delete('/deleteuser/:id',deleteUser);
+// Register a new user and return an authentication token.
 router.post('/signup',signup);
+
+// Authenticate an existing user and return an authentication token.
 router.post('/signin',signin);
+
+// Return the authenticated user's profile and accept a profile photo upload.
 router.post('/profile',auth,upload.single('photo'),profile);
-//router.post('/changepassword',auth,changepassword);
-//router.post('/forgotpassword',auth,forgotpassword);
+
+// Log out the authenticated user.
 router.post('/logout',auth,logout);
-//router.put('/updateuser/:id',updateUser)
+
+// Change the password for the currently authenticated user.
+router.post('/change-password',auth,changePassword);
+
+// Start the forgot-password flow and generate a short-lived reset token.
+router.post('/forgot-password',forgotPassword);
+
+// Reset the password using a valid forgot-password token.
+router.post('/reset-password',resetPassword);
 
 
 module.exports = router;
