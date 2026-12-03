@@ -16,6 +16,20 @@ const {
 
 const router = express.Router();
 
+const fileFilter = async (req,file,cb)=>{
+          const allowedTypes = [
+            "image/jpeg",
+            "image/png"
+          ];
+
+          if(allowedTypes.includes(file.mimetype)){
+             cb(null,true);
+          }
+          else {
+            cb(new Error("Only JPEG and PNG allowed"));
+          }
+}
+
 const storage = multer.diskStorage({
     destination : (req,file,cb)=>{
         cb(null,"uploads/");
@@ -25,7 +39,13 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({storage});
+const upload = multer({
+    storage:storage,
+    fileFilter:fileFilter,
+    limits:{ 
+        fileSize:5*1024
+    }
+});
 
 // Register a new user and return an authentication token.
 router.post('/signup',signup);

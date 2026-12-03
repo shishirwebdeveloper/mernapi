@@ -19,8 +19,10 @@ const createProduct = async (req, res) => {
 // Get products with page and limit-based pagination.
 const getProducts = async (req, res) => {
     try {
-        const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
-        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 100);
+       // const page = Math.max(parseInt(req.query.page, 3) || 1, 1);
+        const page = Number(req.query.page) || 1;
+       // const limit = Math.min(Math.max(parseInt(req.query.limit, 3) || 3, 1), 100);
+       const limit = Number(req.query.limit) || 3;
         const skip = (page - 1) * limit;
 
         const filter = {};
