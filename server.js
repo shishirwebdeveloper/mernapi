@@ -7,11 +7,23 @@ const connectDB = require("./config/db");
 const dotenv = require('dotenv');
 const path = require("node:path");
 const multer = require('multer');
+const cors = require("cors");
+
 
 const app = express();
 
 // Load environment variables used for the server port and other configuration.
 dotenv.config();
+
+const corsOptions = {
+    origin : 'https//shishirdeveloper.com',
+    methods : ['GET','POST'],
+    allowedHeaders : ['Content-Type','Authorization'],
+    credentials:true
+}
+
+//app.use(cors(corsOptions));
+app.use(cors());
 
 app.use((err, req, res, next) => {
     console.log(err.message);
