@@ -1,18 +1,21 @@
-const mongoose = require('mongoose');
-const dotenv = require('dotenv');
-dotenv.config();
 
-const DB_URL = process.env.DB_URL;
+const mongoose = require("mongoose");
 
-// Establish the application's connection to the local MongoDB OLX database.
-const connectDB = async ()=>{
+const connectDB = async () => {
     try {
-        await mongoose.connect(DB_URL);
-        console.log("MongoDB database connected successfully")
+        const mongoURI = process.env.DB_URL;
+
+        if (!mongoURI) {
+            throw new Error("DB_URL is missing. Check your .env file.");
+        }
+
+        await mongoose.connect(mongoURI);
+
+        console.log("MongoDB Connected Successfully");
     } catch (error) {
-        console.error("Not connected",error);
-        process.exit(1);
+        console.error("MongoDB Connection Failed:", error.message);
+        throw error;
     }
-}
+};
 
 module.exports = connectDB;

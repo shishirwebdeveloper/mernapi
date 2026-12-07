@@ -1,10 +1,11 @@
-const express = require('express');
+const dotenv = require("dotenv");
+dotenv.config({ path: require("node:path").join(__dirname, ".env") });
+
+const express = require("express");
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
 const connectDB = require("./config/db");
-const dotenv = require('dotenv');
 const path = require("node:path");
-
 const app = express();
 
 // Load environment variables used for the server port and other configuration.
