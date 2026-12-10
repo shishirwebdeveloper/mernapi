@@ -1,26 +1,20 @@
 const express = require('express');
-const {getUser,adduser,getUserById,deleteUser,updateUser} = require('../controller/userController');
+const auth = require('../middleware/auth');
+const multer = require('multer');
+
+const app = express();
+
+const {
+    signup,
+    signin,
+    profile,
+    logout,
+    changePassword,
+    forgotPassword,
+    resetPassword
+} = require('../controller/userController');
 
 const router = express.Router();
-
-router.get('/getuser',getUser);
-router.get('/getuser/:id',getUserById);
-router.delete('/deleteuser/:id',deleteUser);
-router.post('/adduser',adduser);
-router.put('/updateuser/:id',updateUser)
-const fileFilter = async (req,file,cb)=>{
-          const allowedTypes = [
-            "image/jpeg",
-            "image/png"
-          ];
-
-          if(allowedTypes.includes(file.mimetype)){
-             cb(null,true);
-          }
-          else {
-            cb(new Error("Only JPEG and PNG allowed"));
-          }
-}
 
 const storage = multer.diskStorage({
     destination : (req,file,cb)=>{
@@ -31,13 +25,7 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({
-    storage:storage,
-    fileFilter:fileFilter,
-    limits:{ 
-        fileSize:5*1024
-    }
-});
+const upload = multer({storage});
 
 // Register a new user and return an authentication token.
 router.post('/signup',signup);
