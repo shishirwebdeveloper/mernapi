@@ -1,6 +1,7 @@
 const express = require('express');
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 const connectDB = require("./config/db");
 
 
@@ -54,6 +55,9 @@ app.use("/api/v1/users", userRoutes);
 
 // Mount product CRUD and pagination endpoints.
 app.use("/api/v1/products", productRoutes);
+
+// Mount order CRUD and pagination endpoints.
+app.use("/api/v1/orders", orderRoutes);
 
 
 app.use((err, req, res, next) => {
